@@ -65,12 +65,12 @@ button,input,select{font:inherit;color:inherit}
 
 /* index */
 .index{position:relative;z-index:2;background:var(--black);padding:16vh var(--pad) 14vh}
-.index p{max-width:30ch;margin:0 0 7vh 50vw;font-size:19px}
+.index p{max-width:30ch;margin:0 0 max(7vh,9vw) 50vw;font-size:19px}
 .index a{display:grid;grid-template-columns:1fr auto;align-items:center;text-decoration:none;border-top:1px solid #ffffff30;position:relative;transition:color .3s,padding .5s var(--out)}
 .index li:last-child a{border-bottom:1px solid #ffffff30}
 .index h3{font-size:clamp(64px,12.4vw,200px);padding:.12em 0 .02em}
 .index i{font:400 clamp(30px,4vw,60px)/1 Allura,cursive;color:var(--gold);padding-right:.2em}
-.index .dia{position:absolute;right:24%;top:50%;width:clamp(96px,19vw,280px);aspect-ratio:1;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);transform:translateY(-50%) scale(0) rotate(-30deg);transition:transform .6s var(--out);z-index:3;object-fit:cover;pointer-events:none}
+.index .dia{position:absolute;right:24%;top:50%;width:clamp(96px,24vw,400px);aspect-ratio:1;clip-path:polygon(50% .8%,99.2% 50%,50% 99.2%,.8% 50%);transform:translateY(-50%) scale(0) rotate(-30deg);transition:transform .6s var(--out);z-index:3;object-fit:cover;pointer-events:none}
 @media(hover:hover){.index a:hover{color:var(--red);padding-left:3vw}.index a:hover .dia{transform:translateY(-50%)}}
 .index a:focus-visible .dia{transform:translateY(-50%)}
 
@@ -151,7 +151,7 @@ footer a{font-weight:600;text-underline-offset:5px;display:inline-block;padding:
 .makeup .tx{flex-direction:column;justify-content:flex-end}
 .index p{margin-left:0}
 .index i{display:none}
-.index .dia{position:static;transform:none;width:84px}
+.index .dia{position:static;transform:none;width:108px}
 .acad{display:block}
 .acad h2{font-size:33vw}
 .acad .board{height:auto;margin:8vw 0 0}
@@ -202,11 +202,11 @@ footer a{font-weight:600;text-underline-offset:5px;display:inline-block;padding:
 <section class="index">
 <p>And the details that finish the look. Pick one to start your booking.</p>
 <ul>
-<li><a href="#book" data-s="a facial"><h3>Facials</h3><i>book</i><img class="dia" src="img/d-skin.webp" alt="" loading="lazy"></a></li>
-<li><a href="#book" data-s="nails"><h3>Nails</h3><i>book</i><img class="dia" src="img/d-nails.webp" alt="" loading="lazy"></a></li>
-<li><a href="#book" data-s="threading"><h3>Threading</h3><i>book</i><img class="dia" src="img/d-brow.webp" alt="" loading="lazy"></a></li>
-<li><a href="#book" data-s="mehndi"><h3>Mehndi</h3><i>book</i><img class="dia" src="img/d-mehndi.webp" alt="" loading="lazy"></a></li>
-<li><a href="#book" data-s="waxing"><h3>Waxing</h3><i>book</i></a></li>
+<li><a href="#book" data-s="a facial"><h3>Facials</h3><i>book</i><img class="dia" src="img/s-facials.webp" alt="" loading="lazy"></a></li>
+<li><a href="#book" data-s="nails"><h3>Nails</h3><i>book</i><img class="dia" src="img/s-nails.webp" alt="" loading="lazy"></a></li>
+<li><a href="#book" data-s="threading"><h3>Threading</h3><i>book</i><img class="dia" src="img/s-threading.webp" alt="" loading="lazy"></a></li>
+<li><a href="#book" data-s="mehndi"><h3>Mehndi</h3><i>book</i><img class="dia" src="img/s-mehndi.webp" alt="" loading="lazy"></a></li>
+<li><a href="#book" data-s="waxing"><h3>Waxing</h3><i>book</i><img class="dia" src="img/s-waxing.webp" alt="" loading="lazy"></a></li>
 </ul>
 </section>
 
