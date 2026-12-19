@@ -34,7 +34,7 @@ button,input,select{font:inherit;color:inherit}
 .mark{fill:var(--red);display:block;overflow:visible}
 
 /* hero */
-.hero{height:270vh;background:var(--black)}
+.hero{height:200vh;background:var(--black)}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(100deg,#050102 20%,#3b0209 75%)}
 .sample{position:absolute;z-index:6;top:0;left:0;right:0;font-size:13px;text-align:center;padding:6px 14px;background:var(--red)}
 .top{position:absolute;z-index:6;top:34px;left:0;right:0;display:flex;align-items:center;justify-content:flex-end;gap:30px;padding:18px var(--pad)}
@@ -51,7 +51,7 @@ button,input,select{font:inherit;color:inherit}
 .hero h1 span{display:block}
 
 /* statement */
-.state{background:var(--red);height:210vh;margin-top:-1px}
+.state{position:relative;z-index:2;background:var(--red);height:200vh;margin-top:-100vh;pointer-events:none}
 .state p{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-wrap:wrap;align-content:center;gap:0 .24em;padding:60px var(--pad);font:400 clamp(46px,8.6vw,142px)/.9 "Bebas Neue",Impact,sans-serif;letter-spacing:-.015em}
 
 /* chapters */
@@ -149,7 +149,7 @@ footer a{font-weight:600;text-underline-offset:5px;display:inline-block;padding:
 .hero .say{left:calc(var(--pad) + 21.5svh);top:54%;width:auto;right:var(--pad);font-size:16px}
 .hero h1{flex-direction:column;gap:0;font-size:min(24vw,13svh);bottom:calc(3svh + 68px)}
 .hero .cta{left:var(--pad);right:var(--pad);top:auto;bottom:3svh;justify-content:center}
-.state{height:170vh}
+.state{height:190vh}
 .hair,.spa{grid-template-columns:1fr;grid-template-rows:54svh 1fr}
 .hair .pic{order:-1}
 .hair .tx,.spa .tx{justify-content:flex-start;padding-top:0;gap:14px}
@@ -176,7 +176,7 @@ footer a{font-weight:600;text-underline-offset:5px;display:inline-block;padding:
 @media(min-width:600px) and (max-width:820px){.makeup h2{bottom:19svh}}
 @media(max-height:500px) and (min-width:821px){.hero .say{display:none}.hero .mark{top:29%;height:34%}.hero .cta{top:36%}}
 @media(max-height:560px) and (min-width:821px){.ch{height:560px;position:relative}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero,.state{height:auto}.ch,.state p{position:relative}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero,.state{height:auto}.state{margin-top:0}.ch,.state p{position:relative}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -287,16 +287,20 @@ $('fab').classList.toggle('on',document.querySelector('.index').getBoundingClien
 if(still)return;
 if(h.bottom>-10){
  // the logo's red stroke grows until it fills the screen
- const p=through($('hero')),z=ease(clamp((p-.12)/.8)),m=$('mark'),W=innerWidth,H=innerHeight;
+ const p=through($('hero')),z=ease(clamp((p-.06)/.76)),m=$('mark'),W=innerWidth,H=innerHeight;
  const ox=m._x+m._w*.338,oy=m._y+m._h*.347;
  m.style.transform=`translate(${(W/2-ox)*z}px,${(H/2-oy)*z}px) scale(${Math.pow(60,z*z)})`;
- const [a,b]=$('h1').children,o=ease(clamp(p/.62));
- a.style.transform=`translateX(${-70*o}vw)`;b.style.transform=`translateX(${70*o}vw)`;
+ const [a,b]=$('h1').children,o=ease(clamp(p/.55));
+ a.style.transform=`translateX(${-110*o}vw)`;b.style.transform=`translateX(${110*o}vw)`;$('h1').style.visibility=o===1?'hidden':'';
  for(const e of [$('say'),$('cta')]){e.style.opacity=1-clamp(p/.2);e.style.visibility=p>.2?'hidden':''}
  $('face').firstElementChild.style.transform=`translateY(${-9*p}%) scale(${1+p*.12})`;
 }
-const s=through($('state'));
-words.forEach((w,i)=>w.style.opacity=.16+.84*clamp(s*1.35*words.length-i));
+// once the red fills the screen, the statement takes over in the same place
+const hp=through($('hero')),full=hp>=.8,s=through($('state'));
+$('state').style.background=full?'':'none';
+$('hero').style.background=full?'var(--red)':'';
+sp.style.opacity=clamp((hp-.8)/.1);
+words.forEach((w,i)=>w.style.opacity=.2+.8*clamp(s*1.4*words.length-i+3));
 const q=$('mq').getBoundingClientRect();
 if(q.top<innerHeight&&q.bottom>0)$('mq').firstElementChild.style.transform=`translateX(${-(1-q.top/innerHeight)*32-4}vw)`;
 }
